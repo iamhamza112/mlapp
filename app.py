@@ -6,6 +6,7 @@ import os
 # ------------------------------
 # Load model
 # ------------------------------
+# Make sure the "model" folder is in your repo or downloaded in this path
 model = mlflow.sklearn.load_model("model")
 
 FEATURE_NAMES = [
@@ -84,9 +85,9 @@ with gr.Blocks() as demo:
     predict_button.click(fn=predict, inputs=inputs, outputs=output)
 
 # ------------------------------
-# Launch for cloud deployment
+# Launch for Railway
 # ------------------------------
-# Use PORT from environment variable for Railway/Azure
-port = int(os.environ.get("PORT", 8080))  # default 7860 for local testing
-demo.launch(server_name="0.0.0.0", server_port=port, share=True)
-
+if __name__ == "__main__":
+    # Read the port Railway provides
+    port = int(os.environ.get("PORT", 8080))  # fallback for local testing
+    demo.launch(server_name="0.0.0.0", server_port=port)
