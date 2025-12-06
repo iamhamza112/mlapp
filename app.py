@@ -1,6 +1,7 @@
 import gradio as gr
 import numpy as np
 import mlflow.sklearn
+import os
 
 # ------------------------------
 # Load model
@@ -82,4 +83,9 @@ with gr.Blocks() as demo:
     # Connect the button to prediction function
     predict_button.click(fn=predict, inputs=inputs, outputs=output)
 
-demo.launch()
+# ------------------------------
+# Launch for cloud deployment
+# ------------------------------
+# Use PORT from environment variable for Railway/Azure
+port = int(os.environ.get("PORT", 7860))  # default 7860 for local testing
+demo.launch(server_name="0.0.0.0", server_port=port)
