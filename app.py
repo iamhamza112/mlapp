@@ -87,6 +87,6 @@ with gr.Blocks() as demo:
 # Launch for cloud deployment
 # ------------------------------
 # Use PORT from environment variable for Railway/Azure
-port = int(os.environ.get("PORT", 7860))  # default 7860 for local testing
+port = int(os.environ.get("PORT", 8080))  # default 7860 for local testing
 demo.launch(server_name="0.0.0.0", server_port=port, share=True)
 
