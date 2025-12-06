@@ -1,0 +1,5 @@
+status_encoded,stage_encoded,environment_encoded,hour,month,success_rate,task_count,task_type_encoded,branch_type_encoded,job_type_encoded,day_of_week_encoded,output,timestamp
+1,2,2,3,0,0,0,0,0,0,0,,2025-12-06 23:43:43.574565
+1,1,3,1,3,1,1,0,0,1,2,Predicted status_encoded: 1,2025-12-06 23:48:57.115242
+1,1,3,1,3,1,1,0,0,1,2,Predicted status_encoded: 1,2025-12-06 23:48:58.237364
+1,1,3,1,3,1,1,0,0,1,2,Predicted status_encoded: 1,2025-12-06 23:48:59.201705
